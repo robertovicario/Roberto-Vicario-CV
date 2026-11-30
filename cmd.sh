@@ -6,7 +6,8 @@ rm -rf -- dist
 mkdir -p -- dist
 for tex in *.tex; do
     latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=out "$tex"
-    mv -- "out/${tex%.tex}.pdf" dist/
+    name=$(printf '%s' "${tex%.tex}" | LC_ALL=C tr '[:lower:]' '[:upper:]')
+    mv -- "out/${tex%.tex}.pdf" "dist/Roberto-Vicario-${name}.pdf"
 done
 open dist
 

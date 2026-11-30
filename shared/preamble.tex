@@ -8,31 +8,43 @@
 % PACKAGES
 % =========================
 
+% TikZ loads xcolor, so its table option must be set in advance.
+\PassOptionsToPackage{table}{xcolor}
+
 \usepackage[english]{babel}
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
+\usepackage{float}
 \usepackage{fontawesome5}
 \usepackage[T1]{fontenc}
-\usepackage[a4paper,left=2cm,right=2cm,top=2.5cm,bottom=3cm,footskip=1cm]{geometry}
+\usepackage[a4paper,left=2cm,right=2cm,top=1.8cm,bottom=2cm,footskip=1cm]{geometry}
 \usepackage{graphicx}
-\usepackage{helvet}
 \usepackage[hidelinks]{hyperref}
 \usepackage[utf8]{inputenc}
-\usepackage{float}
-\usepackage{newtxtext,newtxmath}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{needspace}
 \usepackage{parskip}
+\usepackage[default]{sourcesanspro}
+\usepackage{tabularx}
 \usepackage{tikz}
-\usepackage[table]{xcolor}
+\usepackage{xcolor}
 
 % =========================
 % DEFINITIONS
 % =========================
 
-\definecolor{pagetheme}{HTML}{004867}  % [COLOR] (1)
-\definecolor{keyword}{HTML}{004867}    % [COLOR] (2)
+\definecolor{pagetheme}{HTML}{245A91}
+\definecolor{keyword}{HTML}{245A91}
+\definecolor{cvtext}{HTML}{29323A}
+\definecolor{cvmuted}{HTML}{626D76}
+\definecolor{cvline}{HTML}{CED5DA}
+\definecolor{cvtint}{HTML}{F3F5F6}
+\colorlet{primarysubtle}{pagetheme!13!white}
+\newcommand{\cvbutton}[2]{\href{#1}{\colorbox{primarysubtle}{\textcolor{pagetheme}{#2}}}}
 \newcommand{\kwcolor}[1]{\textcolor{keyword}{\textbf{#1}}}
-\newcommand{\kwblack}[1]{\textcolor{black}{\textbf{\textit{#1}}}}
+\newcommand{\kwblack}[1]{\textcolor{cvtext!85!black}{\textbf{#1}}}
 \newcommand{\kwunder}[1]{\textcolor{black}{\underline{\textit{#1}}}}
 
 % =========================
@@ -42,31 +54,31 @@
 % HEADER
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{
-    \begin{tikzpicture}[remember picture,overlay]
-        \fill[pagetheme] (current page.north west)
-            rectangle ([yshift=-10pt]current page.north east);
-    \end{tikzpicture}
-}
 \renewcommand{\headrulewidth}{0pt}
 
 % -------------------------
 
 % ITEMIZE
-\setlist[itemize]{nosep, topsep=-1pt, leftmargin=*}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.1em,labelsep=0.5em,label=\textcolor{pagetheme}{\scriptsize\textbullet}}
 
 % OTHERS
 \renewcommand{\familydefault}{\sfdefault}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
+\setlength{\fboxrule}{0.3pt}
+\setlength{\fboxsep}{3pt}
+\AtBeginDocument{\fontsize{10.5}{13.2}\selectfont\color{cvtext}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
 
 % -------------------------
 
 % FOOTER
-\fancyfoot[C]{
-    \thepage \\
-    \vspace{0.5em}
-    \textcolor{black}{\rule{\textwidth}{1pt}}
-}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footruleskip}{7pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{cvline}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[C]{\small\raisebox{-5pt}[\height][\depth]{\textcolor{cvmuted}{\thepage}}}
 
 % -------------------------

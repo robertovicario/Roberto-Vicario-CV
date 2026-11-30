@@ -1,27 +1,33 @@
 % =========================
-% Document
+% DOCUMENT
 % =========================
 
-\newcommand{\cvsection}[1]{%
-    \subsection*{#1}
-    \vspace{-1em}
-    \textcolor{black}{\rule{\textwidth}{1pt}}
-    \vspace{-1em}
+\newcommand{\cvsection}[2]{%
+    \par\addvspace{15pt}%
+    \Needspace{6\baselineskip}%
+    {\color{cvline}\hrule height 0.4pt}%
+    \vspace{-0.4pt}%
+    {\color{pagetheme}\hrule width 22pt height 1.2pt}%
+    \nobreak\vspace{7pt}%
+    {\fontsize{11}{13}\selectfont\bfseries\color{pagetheme}%
+        #1\enspace\textls[110]{\MakeUppercase{#2}}\par}%
+    \nobreak\vspace{5pt}%
 }
 \begin{document}
 \input{shared/header.tex}
 \input{\cvprofile/summary.tex}
-\cvsection{Experience}
+\cvsection{\faBriefcase}{Experience}
 \input{\cvprofile/experience.tex}
-\cvsection{Education}
+\cvsection{\faGraduationCap}{Education}
 \input{shared/education.tex}
+\cvsection{\faLanguage}{Languages}
 \input{shared/languages.tex}
-\cvsection{Projects}
+\cvsection{\faCode}{Projects}
 \input{shared/projects.tex}
-\cvsection{Programs}
+\cvsection{\faBook}{Programs}
 \input{shared/programs.tex}
-\cvsection{Certifications and Licenses}
-\input{shared/certifications.tex}
+\cvsection{\faInfoCircle}{Additional Information}
+\input{shared/info.tex}
 \end{document}
 
 % -------------------------
