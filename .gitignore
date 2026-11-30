@@ -1,4 +1,11 @@
+# Directories
+out
+
+# Files
 .DS_Store
+*.aux
+*.fdb_latexmk
+*.fls
 
 # -------------------------
 
@@ -125,7 +132,7 @@ __pycache__/
 .Python
 build/
 develop-eggs/
-dist/
+# dist/
 downloads/
 eggs/
 .eggs/

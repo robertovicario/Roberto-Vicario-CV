@@ -1,0 +1,27 @@
+% =========================
+% Document
+% =========================
+
+\newcommand{\cvsection}[1]{%
+    \subsection*{#1}
+    \vspace{-1em}
+    \textcolor{black}{\rule{\textwidth}{1pt}}
+    \vspace{-1em}
+}
+\begin{document}
+\input{shared/header.tex}
+\input{\cvprofile/summary.tex}
+\cvsection{Experience}
+\input{\cvprofile/experience.tex}
+\cvsection{Education}
+\input{shared/education.tex}
+\input{shared/languages.tex}
+\cvsection{Projects}
+\input{shared/projects.tex}
+\cvsection{Programs}
+\input{shared/programs.tex}
+\cvsection{Certifications and Licenses}
+\input{shared/certifications.tex}
+\end{document}
+
+% -------------------------
