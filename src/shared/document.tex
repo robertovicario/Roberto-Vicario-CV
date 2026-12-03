@@ -5,17 +5,65 @@
 \newcommand{\cvsection}[2]{%
     \par\addvspace{15pt}%
     \Needspace{6\baselineskip}%
-    {\color{cvline}\hrule height 0.4pt}%
-    \vspace{-0.4pt}%
-    {\color{pagetheme}\hrule width 22pt height 1.2pt}%
-    \nobreak\vspace{7pt}%
-    {\fontsize{11}{13}\selectfont\bfseries\color{pagetheme}%
-        #1\enspace\textls[110]{\MakeUppercase{#2}}\par}%
+    \noindent\hbox to \linewidth{%
+        \tikz[baseline=-0.5ex]{%
+            \fill[pagetheme,rounded corners=3pt] (-10pt,-10pt) rectangle (10pt,10pt);
+            \node[text=white,inner sep=0pt,font=\small] at (0,0) {#1};
+        }%
+        \hspace{7pt}%
+        {\fontsize{11}{13}\selectfont\bfseries\color{pagetheme}%
+            \textls[110]{\MakeUppercase{#2}}}%
+        \hspace{8pt}%
+        {\color{pagetheme}\leaders\hrule height 0.7ex depth -0.65ex\hfill}%
+    }\par
     \nobreak\vspace{5pt}%
 }
+\newcommand{\cvaccent}[1]{%
+    \noindent\hbox{%
+        {\color{primarysubtle}\vrule width 2pt}%
+        \hskip 5pt%
+        \parbox[t]{\dimexpr\linewidth-7pt\relax}{#1}%
+    }%
+}
+
+\newcommand{\cvsummary}[1]{%
+    \cvaccent{\fontsize{10}{12}\selectfont\raggedright\kwcolor{Summary:} #1\par}\par
+}
+
+\newcommand{\cvbadgegap}{4pt}
+\newcommand{\cvtechnology}[1]{%
+    \tikz[baseline=(badge.base)]{%
+        \node[fill=primarysubtle,text=pagetheme,rounded corners=3pt,
+              inner xsep=4pt,inner ysep=2pt,outer sep=0pt,font=\small,
+              text height=1.5ex,text depth=0.4ex] (badge) {#1};
+    }%
+}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\cvprinttechnologies}{}{
+    \clist_set:No \l_tmpa_clist {\cvtechnologies}
+    \clist_if_empty:NF \l_tmpa_clist {
+        \vspace{7pt}
+        \group_begin:
+            \raggedright
+            \baselineskip=0pt
+            \lineskip=\cvbadgegap
+            \lineskiplimit=0pt
+            \noindent
+            \clist_map_inline:Nn \l_tmpa_clist {
+                \cvtechnology{##1}\hskip\cvbadgegap\relax
+            }
+            \unskip\par
+        \group_end:
+    }
+}
+\ExplSyntaxOff
+
 \begin{document}
 \input{src/shared/header.tex}
 \input{\cvprofile/summary.tex}
+\cvprinttechnologies
+
 \cvsection{\faBriefcase}{Experience}
 \input{\cvprofile/experience.tex}
 \cvsection{\faGraduationCap}{Education}

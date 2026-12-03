@@ -8,9 +8,7 @@
 % PACKAGES
 % =========================
 
-% TikZ loads xcolor, so its table option must be set in advance.
 \PassOptionsToPackage{table}{xcolor}
-
 \usepackage[english]{babel}
 \usepackage{booktabs}
 \usepackage{enumitem}
@@ -60,6 +58,7 @@
 
 % ITEMIZE
 \setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.1em,labelsep=0.5em,label={\scriptsize\textbullet}}
+\SetEnumitemKey{cventry}{align=left,labelindent=7pt,leftmargin=*}
 
 % OTHERS
 \renewcommand{\familydefault}{\sfdefault}
